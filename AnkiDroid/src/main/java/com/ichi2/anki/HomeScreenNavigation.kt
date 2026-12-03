@@ -23,6 +23,7 @@ import com.ichi2.anki.browser.CardBrowserFragment
 import com.ichi2.anki.browser.CardBrowserViewModel
 import com.ichi2.anki.browser.IdsFile
 import com.ichi2.anki.common.analytics.Analytics
+import com.ichi2.anki.common.android.Animations
 import com.ichi2.anki.common.annotations.NeedsTest
 import com.ichi2.anki.pages.Statistics
 import com.google.android.material.R as MaterialR
@@ -246,7 +247,8 @@ fun Fragment.updateBottomNavOnScroll(dy: Int) {
     if (dy == 0 || !isVisible || !deckPicker.bottomNavigationEnabled) return
     val bottomNav = deckPicker.binding.bottomNavigation ?: return
     val behavior = HideViewOnScrollBehavior.from(bottomNav)
-    if (dy > 0) behavior.slideOut(bottomNav) else behavior.slideIn(bottomNav)
+    val animation = Animations.areAnimationsEnabled(deckPicker)
+    if (dy > 0) behavior.slideOut(bottomNav, animation) else behavior.slideIn(bottomNav, animation)
 }
 
 fun Fragment.showBottomNav() = updateBottomNavOnScroll(dy = -1)
