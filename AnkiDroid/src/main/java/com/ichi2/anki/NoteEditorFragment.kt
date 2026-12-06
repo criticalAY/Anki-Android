@@ -102,6 +102,7 @@ import com.ichi2.anki.common.utils.ext.getParcelableExtraCompat
 import com.ichi2.anki.common.utils.ext.ifZero
 import com.ichi2.anki.common.utils.ext.indexOfOrNull
 import com.ichi2.anki.common.utils.ext.pasteImagesAsPng
+import com.ichi2.anki.common.utils.htmlEncode
 import com.ichi2.anki.compat.CompatHelper.Companion.getSerializableCompat
 import com.ichi2.anki.compat.setTooltipTextCompat
 import com.ichi2.anki.databinding.FragmentNoteEditorBinding
@@ -2627,13 +2628,14 @@ class NoteEditorFragment :
         // Build comma separated list of card names
         Timber.d("updateCards() template count is %s", tmpls.length())
         for ((i, tmpl) in tmpls.withIndex()) {
-            var name = tmpl.jsonObject.optString("name")
+            val templateName = tmpl.jsonObject.optString("name")
+            var name = templateName.htmlEncode()
             // If more than one card, and we have an existing card, underline existing card
             if (!addNote &&
                 tmpls.length() > 1 &&
                 noteType.jsonObject === editorNote!!.notetype.jsonObject &&
                 currentEditedCard != null &&
-                currentEditedCard!!.template(getColUnsafe).jsonObject.optString("name") == name
+                currentEditedCard!!.template(getColUnsafe).jsonObject.optString("name") == templateName
             ) {
                 name = "<u>$name</u>"
             }

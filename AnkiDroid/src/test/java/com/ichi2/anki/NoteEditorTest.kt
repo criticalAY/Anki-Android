@@ -79,6 +79,17 @@ class NoteEditorTest : RobolectricTest() {
         )
     }
 
+    @Test
+    @Config(qualifiers = "en")
+    fun `Cards button keeps HTML entities in the card type name`() {
+        val basic = col.notetypes.byName("Basic")!!
+        basic.templates[0].name = "Card &amp; one"
+        col.notetypes.save(basic)
+        val editor = getNoteEditorEditingExistingBasicNote("Test", "Note", DECK_LIST)
+        val cardsButton = editor.binding.CardEditorCardsButton
+        assertThat(cardsButton.text.toString(), equalTo("Cards: Card &amp; one"))
+    }
+
     @Test // #20510
     fun `editing - fields are refreshed after the template editor restores the note type to default`() {
         val basic = col.notetypes.byName("Basic")!!
