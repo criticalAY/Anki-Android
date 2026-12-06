@@ -33,6 +33,7 @@ import com.ichi2.anki.CommonString
 import com.ichi2.anki.Flag
 import com.ichi2.anki.R
 import com.ichi2.anki.common.android.databinding.DialogGenericRecyclerViewBinding
+import com.ichi2.anki.common.utils.htmlEncode
 import com.ichi2.anki.databinding.DialogInsertFieldBinding
 import com.ichi2.anki.databinding.ItemInsertSpecialFieldBinding
 import com.ichi2.anki.dialogs.InsertFieldDialogViewModel.Companion.ARG_FIELD_NAMES
@@ -263,7 +264,7 @@ fun SpecialField.buildDescription(
 ): Spanned {
     fun buildSuffix(value: String?): String {
         if (value == null) return ""
-        return context.getString(CommonString.special_field_example_suffix, value)
+        return context.getString(CommonString.special_field_example_suffix, value.htmlEncode())
     }
     return when (this) {
         SpecialFields.FrontSide -> context.getString(CommonString.special_field_front_side_help)

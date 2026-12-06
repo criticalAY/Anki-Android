@@ -224,6 +224,24 @@ class InsertFieldDialogTest : RobolectricTest() {
     }
 
     @Test
+    fun `{{Deck}} description keeps HTML entities in the deck name`() {
+        val metadata = metadata.copy(deck = "Math &amp; Science")
+        assertThat(
+            SpecialFields.Deck.buildDescription(metadata),
+            equalTo("The full deck of the card, including parent decks: ‘Math &amp; Science’"),
+        )
+    }
+
+    @Test
+    fun `{{Type}} description keeps tags in the note type name`() {
+        val metadata = metadata.copy(noteTypeName = "<b>x</b> y")
+        assertThat(
+            SpecialFields.NoteType.buildDescription(metadata),
+            equalTo("The name of the note type: ‘<b>x</b> y’"),
+        )
+    }
+
+    @Test
     fun `{{Subdeck}} description if not set`() {
         val metadata = metadata.copy(deck = null)
         assertThat(
